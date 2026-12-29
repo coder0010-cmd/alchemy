@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { AxiomCompanion } from './components/AxiomCompanion';
 import { AtomicOrbitalModule } from './components/modules/AtomicOrbitalModule';
 import { BiomoleculesModule } from './components/modules/BiomoleculesModule';
 import { ChemicalBondingModule } from './components/modules/ChemicalBondingModule';
@@ -167,6 +168,23 @@ export function App() {
           {active === 'jee' && <JeeEngineModule />}
         </main>
       </div>
+      <AxiomCompanion
+        projectName="PROJECT ALCHEMY"
+        accentHex="#39d6a0"
+        positionClass="bottom-5 right-5"
+        quickPrompts={['Where am I?', 'SN2 vs SN1', 'Radial nodes formula']}
+        getLiveContext={() => `Module=${active} (JEE Main & Advanced Chemistry Intelligence Lab)`}
+        localAnswer={(q, ctx) => {
+          const l = q.toLowerCase();
+          if (l.includes('node')) {
+            return `For hydrogenic orbitals (**n, l, mₗ**):\n• **Total nodes** = n − 1\n• **Angular nodes** = l\n• **Radial nodes** = n − l − 1\nA node is where **ψ = 0** (never confuse orbital lobes with nodes).`;
+          }
+          if (l.includes('sn2') || l.includes('sn1')) {
+            return `**SN2**: Concerted backside attack, 2nd-order kinetics (rate = k[RX][Nu⁻]), Walden inversion, favors 1°/methyl substrates & polar aprotic solvents.\n**SN1**: Two-step via planar carbocation, 1st-order kinetics, racemization, favors 3°/allylic/benzylic & polar protic solvents.`;
+          }
+          return `Synced to **PROJECT ALCHEMY** (${ctx}). Supported reactions pass atom & charge conservation proofs; unsupported mechanisms are transparently flagged UNSUPPORTED.`;
+        }}
+      />
     </div>
   );
 }
